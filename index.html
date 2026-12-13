@@ -13,29 +13,40 @@
         .subtitle { color: #555; font-size: 18px; margin-bottom: 12px; }
         .status-badge { display: inline-block; background-color: #651D32; color: #fff; font-size: 13px; font-weight: bold; padding: 5px 12px; border-radius: 4px; margin-bottom: 25px; letter-spacing: 0.3px; }
         h2 { border-bottom: 2px solid #C7AF7F; padding-bottom: 8px; margin-top: 10px; color: #651D32; }
+        h3 { color: #3E2B2E; margin-top: 25px; margin-bottom: 10px; font-size: 20px; }
         .card { background: white; padding: 30px; border-radius: 8px; border: 1px solid #e0e0e0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 30px; }
-        
-        /* Escala controlada para GIFs individuales centrados */
+
+        /* Imágenes de arquitectura y CAD */
+        .cad-image { display: block; width: 100%; max-width: 880px; height: auto; border-radius: 6px; border: 1px solid #ddd; margin: 20px auto 0; }
+        .diagram-image { display: block; width: 100%; max-width: 760px; height: auto; border-radius: 6px; border: 1px solid #ddd; margin: 20px auto 0; background-color: #fff; }
+
+        /* Bloque del Teensy 4.1 + Especificaciones */
+        .controller-grid { display: grid; grid-template-columns: 260px 1fr; gap: 25px; align-items: center; margin-top: 25px; padding-top: 20px; border-top: 1px solid #eee; }
+        .controller-grid img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 6px; border: 1px solid #ddd; background-color: #111; }
+        .specs-list { margin: 10px 0 0; padding-left: 20px; }
+        .specs-list li { margin-bottom: 8px; }
+
+        /* Simulaciones apiladas en vertical */
+        .sim-arm { display: block; width: 100%; max-width: 900px; height: auto; border-radius: 6px; border: 1px solid #ddd; margin: 20px auto 0; }
+        .sim-gripper { display: block; width: 100%; max-width: 620px; height: auto; border-radius: 6px; border: 1px solid #ddd; margin: 30px auto 0; }
+
+        /* Prototipos impresos en 3D (escala controlada) */
         .media-featured { display: block; width: 100%; max-width: 720px; max-height: 420px; height: auto; object-fit: contain; background-color: #111; border-radius: 6px; border: 1px solid #ddd; margin: 20px auto 0; }
-        
-        /* Cuadrícula alineada para simulaciones con distinta relación de aspecto */
-        .image-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; align-items: start; }
-        .image-card { text-align: center; }
-        .image-card img { width: 100%; height: 320px; object-fit: contain; background-color: #1e1e1e; border-radius: 6px; border: 1px solid #ddd; display: block; }
-        
+        .media-spacer { margin-top: 35px; }
+
         .image-caption { font-size: 14px; color: #555; margin-top: 10px; font-style: italic; text-align: center; }
-        
+
         .roadmap-list { padding-left: 20px; margin-top: 15px; }
         .roadmap-list li { margin-bottom: 10px; }
-        
+
         .file-list { list-style: none; padding: 0; }
         .file-list li { margin-bottom: 15px; }
         .file-list a { display: inline-block; background-color: #eee; padding: 12px 20px; border-radius: 5px; color: #333; text-decoration: none; font-weight: bold; font-size: 15px; border: 1px solid #ccc; transition: 0.2s; width: 320px; text-align: center; }
         .file-list a:hover { background-color: #651D32; color: white; border-color: #651D32; }
-        
+
         @media (max-width: 768px) {
-            .image-grid { grid-template-columns: 1fr; }
-            .image-card img { height: auto; max-height: 300px; }
+            .controller-grid { grid-template-columns: 1fr; }
+            .controller-grid img { max-width: 260px; margin: 0 auto; display: block; }
             .file-list a { width: 100%; box-sizing: border-box; }
         }
     </style>
@@ -43,54 +54,81 @@
 <body>
     <div class="project-container">
         <a href="https://oscar-lopez-02.github.io/oscar-dev-repository/" class="back-link">&larr; Back to Main Portfolio</a>
-        
+
         <h1>AI Home Assistant Rover</h1>
         <p class="subtitle">Senior Design Capstone | Electrical Architecture, Embedded Control &amp; ROS 2 / MoveIt 2</p>
         <div class="status-badge">Status: Active Development &mdash; Quarter 1 Prototyping Completed</div>
-        
+
         <div class="card">
             <h2>System Overview</h2>
             <p>
-                This Senior Design Capstone project focuses on developing an AI-powered autonomous home assistant rover equipped with a 6-DOF robotic arm and SLAM navigation. Collaborating with a Computer Science team handling LLM integration and spatial mapping, my primary responsibility as Electrical Engineering lead covers hardware integration, power distribution, Teensy 4.1 firmware, and ROS 2 / MoveIt 2 control of the robotic arm.
+                This Senior Design Capstone project focuses on developing an AI-powered autonomous home assistant rover equipped with a 6-DOF robotic arm and SLAM navigation. Collaborating with a Computer Science team handling LLM integration and spatial mapping, my primary responsibility as Electrical Engineering lead covers hardware architecture, power distribution, Teensy 4.1 firmware, and ROS 2 / MoveIt 2 control of the robotic arm.
             </p>
-            <img src="images/robotic_arm_3dprinted.gif" alt="3D-Printed 6-DOF Robotic Arm Hardware Test" class="media-featured">
-            <div class="image-caption">Hardware-in-the-loop test: 3D-printed 6-DOF robotic arm executing synchronized trajectories from ROS 2 via Teensy 4.1</div>
+            <img src="images/rover_cad_prototype.png" alt="Preliminary CAD Prototype of Rover Base and 6-DOF Arm" class="cad-image">
+            <div class="image-caption">Preliminary CAD concept integrating the 3-wheel differential drive base with the top-mounted 6-DOF robotic arm</div>
         </div>
-        
+
+        <div class="card">
+            <h2>System Architecture &amp; Embedded Controller</h2>
+            <p>
+                The rover is partitioned into Electrical, Mechanical, and Computer Science (CSC) subsystems. Power distribution separates high-current rails (wheel and arm actuators protected by an E-Stop circuit) from regulated low-current logic, while the System Logic Controller bridges high-level LLM/ROS 2 commands with real-time motor drivers, serial bus servos, and distance sensors.
+            </p>
+            <img src="images/system_block_diagram.png" alt="System Block Diagram showing Electrical, Mechanical, and CSC Subsystems" class="diagram-image">
+            <div class="image-caption">High-level system block diagram illustrating power paths, data paths, and mechanical connections</div>
+
+            <div class="controller-grid">
+                <div>
+                    <img src="images/teensy41_controller.jpg" alt="Teensy 4.1 Microcontroller on Screw Terminal Breakout Board">
+                    <div class="image-caption">Teensy 4.1 mounted on screw-terminal breakout board</div>
+                </div>
+                <div>
+                    <h3>Selected Microcontroller: Teensy 4.1</h3>
+                    <p>
+                        Chosen as the primary low-level controller to handle deterministic real-time actuation, safety watchdog supervision, and micro-ROS communication without bottlenecking the host computer.
+                    </p>
+                    <ul class="specs-list">
+                        <li><strong>Processor:</strong> ARM Cortex-M7 running at 600 MHz (hardware floating-point unit)</li>
+                        <li><strong>Memory:</strong> 1024 KB RAM &amp; 8 MB Flash for micro-ROS and kinematic buffers</li>
+                        <li><strong>Communication:</strong> 8 hardware UARTs (serial bus servos &amp; sensors), 3 SPI, 3 I2C, 3 CAN, and 480 Mbps USB</li>
+                        <li><strong>Actuation &amp; Feedback:</strong> 55 digital I/O pins, 35 PWM channels, and hardware quadrature encoder support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
         <div class="card">
             <h2>6-DOF Robotic Arm &mdash; ROS 2 &amp; MoveIt 2 Simulation</h2>
             <p>
                 Before deploying trajectories to physical servos, the full 6-DOF arm and geared gripper were modeled in URDF and configured in MoveIt 2. Motion planning with OMPL and separate <code>arm_controller</code> and <code>gripper_controller</code> interfaces were validated in RViz2 to verify joint limits, kinematics, and collision-free execution.
             </p>
-            <div class="image-grid">
-                <div class="image-card">
-                    <img src="images/robotic_arm_ros2_simulation.gif" alt="6-DOF Arm MoveIt 2 Simulation">
-                    <div class="image-caption">Full 6-DOF arm trajectory planning in RViz2 / MoveIt 2</div>
-                </div>
-                <div class="image-card">
-                    <img src="images/gripper_ros2_simulation.gif" alt="Geared Gripper ROS 2 Simulation">
-                    <div class="image-caption">Geared gripper kinematic validation in ROS 2</div>
-                </div>
-            </div>
+            <img src="images/robotic_arm_ros2_simulation.gif" alt="6-DOF Arm MoveIt 2 Simulation" class="sim-arm">
+            <div class="image-caption">Full 6-DOF arm trajectory planning in RViz2 / MoveIt 2</div>
+
+            <img src="images/gripper_ros2_simulation.gif" alt="Geared Gripper ROS 2 Simulation" class="sim-gripper">
+            <div class="image-caption">Geared gripper kinematic validation in ROS 2</div>
         </div>
-        
+
         <div class="card">
-            <h2>Differential Drive Base &mdash; Mobility Prototyping</h2>
+            <h2>Hardware Prototyping &amp; Testing</h2>
             <p>
-                To validate drivetrain control and torque requirements prior to fabricating the final chassis, a preliminary 3-wheel differential drive testbed (two driven 3D-printed wheels with a rear caster) was assembled and tested for forward, reverse, and left/right turning maneuvers.
+                Quarter 1 hardware validation focused on proving both primary electromechanical subsystems independently on the bench before full chassis integration.
             </p>
-            <img src="images/differential_drive_3dprinted.gif" alt="Differential Drive Base Test" class="media-featured">
-            <div class="image-caption">Preliminary differential drive testbed validating directional control and turning response</div>
+
+            <img src="images/robotic_arm_3dprinted.gif" alt="3D-Printed 6-DOF Robotic Arm Hardware Test" class="media-featured">
+            <div class="image-caption">Hardware-in-the-loop test: 3D-printed 6-DOF robotic arm executing synchronized trajectories from ROS 2 via Teensy 4.1</div>
+
+            <img src="images/differential_drive_3dprinted.gif" alt="Differential Drive Base Test" class="media-featured media-spacer">
+            <div class="image-caption">Preliminary 3-wheel differential drive testbed validating forward, reverse, and turning maneuvers</div>
         </div>
 
         <div class="card">
             <h2>Project Roadmap</h2>
             <ul class="roadmap-list">
-                <li><strong>Quarter 1 (Completed):</strong> 6-DOF arm URDF &amp; MoveIt 2 kinematics, Teensy 4.1 hardware-in-the-loop servo control, and differential drive testbed validation.</li>
-                <li><strong>Quarter 2&ndash;3 (Upcoming):</strong> Final electrical architecture &amp; power distribution, Raspberry Pi 5 onboard deployment, and full system integration with SLAM navigation and LLM task execution.</li>
+                <li><strong>Quarter 1 (Completed):</strong> System architecture definition, 6-DOF arm URDF &amp; MoveIt 2 kinematics, Teensy 4.1 hardware-in-the-loop servo control, and differential drive testbed validation.</li>
+                <li><strong>Quarter 2&ndash;3 (Upcoming):</strong> Final electrical architecture &amp; power distribution, E-Stop integration, onboard Linux deployment, and full system integration with SLAM navigation and LLM task execution.</li>
             </ul>
         </div>
-        
+
         <div class="card">
             <h2>Project Documentation &amp; Source Code</h2>
             <p>Source code for firmware and ROS 2 packages is maintained on the <code>code</code> branch.</p>
