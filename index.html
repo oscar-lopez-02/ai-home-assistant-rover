@@ -24,14 +24,14 @@
         .specs-list { margin: 10px 0 0; padding-left: 20px; }
         .specs-list li { margin-bottom: 8px; }
 
-        .twin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px auto 30px; max-width: 810px; align-items: start; }
+        .twin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: 100%; margin: 20px auto 30px; align-items: start; }
         .twin-card { text-align: center; }
-        .twin-card img { width: 100%; height: 280px; object-fit: contain; background-color: #1e1e1e; border-radius: 6px; border: 1px solid #ddd; display: block; }
+        .twin-card img { width: 100%; height: 340px; object-fit: contain; background-color: #1e1e1e; border-radius: 6px; border: 1px solid #ddd; display: block; }
 
-        .sim-media { display: block; width: 100%; max-width: 810px; height: auto; border-radius: 6px; border: 1px solid #ddd; margin: 20px auto 0; background-color: #1e1e1e; }
-        .sim-spacer { margin-top: 30px; }
+        .sim-arm { display: block; width: 100%; max-width: 860px; height: auto; border-radius: 6px; border: 1px solid #ddd; margin: 20px auto 0; background-color: #1e1e1e; }
+        .sim-gripper { display: block; width: 100%; max-width: 540px; max-height: 460px; height: auto; object-fit: contain; border-radius: 6px; border: 1px solid #ddd; margin: 30px auto 0; background-color: #1e1e1e; }
 
-        .media-featured { display: block; width: 100%; max-width: 720px; max-height: 420px; height: auto; object-fit: contain; background-color: #111; border-radius: 6px; border: 1px solid #ddd; margin: 20px auto 0; }
+        .media-featured { display: block; width: 100%; max-width: 860px; max-height: 500px; height: auto; object-fit: contain; background-color: #111; border-radius: 6px; border: 1px solid #ddd; margin: 20px auto 0; }
         .media-spacer { margin-top: 35px; }
 
         .image-caption { font-size: 14px; color: #555; margin-top: 10px; font-style: italic; text-align: center; }
@@ -47,7 +47,7 @@
         @media (max-width: 768px) {
             .controller-grid, .twin-grid { grid-template-columns: 1fr; }
             .controller-grid img { max-width: 260px; margin: 0 auto; }
-            .twin-card img { height: auto; max-height: 280px; }
+            .twin-card img { height: auto; max-height: 300px; }
             .file-list a { width: 100%; box-sizing: border-box; }
         }
     </style>
@@ -114,10 +114,10 @@
                 </div>
             </div>
 
-            <img src="images/robotic_arm_ros2_simulation.gif" alt="6-DOF Arm MoveIt 2 Simulation" class="sim-media">
+            <img src="images/robotic_arm_ros2_simulation.gif" alt="6-DOF Arm MoveIt 2 Simulation" class="sim-arm">
             <div class="image-caption">Full 6-DOF arm trajectory planning in RViz2 / MoveIt 2</div>
 
-            <img src="images/gripper_ros2_simulation.gif" alt="Geared Gripper ROS 2 Simulation" class="sim-media sim-spacer">
+            <img src="images/gripper_ros2_simulation.gif" alt="Geared Gripper ROS 2 Simulation" class="sim-gripper">
             <div class="image-caption">Geared gripper kinematic validation in ROS 2</div>
         </div>
 
